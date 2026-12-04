@@ -1,0 +1,118 @@
+{
+  "name": "@webship.co/workspace-freescout",
+  "version": "1.0.0",
+  "description": "FreeScout for Webship Workspace: the builder (`cmd-freescout-project.sh`, a site of the open-source help desk and shared mailbox on the Workspace's php stack, from FreeScout's code at the release it pins, set up with FreeScout's own install steps), its tool (`cmd-tools-freescout-cli.sh`), the default users, mailboxes and sample conversations, the conversations of the sites it builds as work items of the Workspace's trackers, and its AI agents, skills, commands and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-freescout.git"
+  },
+  "workspacePlugin": {
+    "name": "freescout",
+    "label": "FreeScout",
+    "summary": "A builder for FreeScout sites (help desk) on the php stack; the conversations of its sites as work items",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "typeActions": {
+      "freescout": [
+        "sites",
+        "code"
+      ]
+    },
+    "settingsFile": "plugin.freescout.settings.yml",
+    "settingsTemplate": "config/plugin.freescout.settings.yml",
+    "labels": "config/settings.labels.yml",
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-freescout-project.sh",
+        "commands/cmd-tools-freescout-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-freescout.sh"
+      ],
+      "args": [
+        "scripts/args/arg-freescout.sh",
+        "scripts/args/arg-freescout-cli.sh"
+      ],
+      "machine": [
+        "scripts/freescout-site.php",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/freescout-site-builder.md",
+        "ai/agents/freescout-tester.md",
+        "ai/agents/freescout-conversation-worker.md"
+      ],
+      "skills": [
+        "ai/skills/freescout-scenarios"
+      ],
+      "commands": [
+        "ai/commands/freescout-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/freescout-build-and-test.md",
+        "ai/prompts/freescout-conversation-to-branch.md"
+      ]
+    },
+    "features": [
+      "features/freescout.feature",
+      "features/freescout-runtimes.feature"
+    ],
+    "featuresSite": "cmd-freescout-project.sh ci-freescout --install --add-users --sample-content --runtime docker"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "config",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "dependencies": {
+    "@webship.co/workspace-tracker": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
