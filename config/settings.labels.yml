@@ -1,0 +1,63 @@
+# Labels for core/config/plugin.freescout.settings.yml, merged into the Settings page.
+site:
+  label: Site of this workspace
+  info: 'The FreeScout site the dashboard works, as <folder>/<project> (dev/helpdesk): only the sites this workspace builds, as FreeScout''s API is a paid module this plugin does not use. `bash cmd-tools-freescout-cli.sh <site> --connect <email>` sets it.'
+url:
+  label: FreeScout address
+  info: 'The site''s address, for the links to its conversations: https://<name>.ddev.site. No trailing slash.'
+username:
+  label: User
+  info: 'The email address of the user the dashboard reads (and, with writes on, writes) as.'
+password:
+  label: User's password
+  info: 'FreeScout checks it on every call, so the dashboard acts as that user and sees what it sees. `--connect` writes it. Never printed.'
+allow_writes:
+  label: Writes to FreeScout (conversations)
+  info: 'Off: the AI works on a branch and nothing is written to the site. On: you may add a note to a conversation (the users see it, the customer is not mailed), change its status (active, pending, closed, spam), assign it, and open a new one, each a click after a preview, each a line in actions.log.'
+  options:
+    "false": "Off — nothing is written to FreeScout (default)"
+    "true": "On — each write is your click after a preview"
+max_agents:
+  label: Author sessions at once
+  info: 'How many AI sessions may work conversations at the same time. Each is a whole session in a project.'
+  number: { min: 1, max: 8, step: 1 }
+default_scope:
+  label: Default mailbox
+  info: 'The name of the mailbox a workspace project works against when it remembers none, as Webship Support.'
+scopes:
+  label: Mailboxes the list may switch to
+  info: 'A list of mailbox names. Empty is any mailbox the user works in. Edit it in the Raw YAML tab.'
+work_in:
+  label: Where the AI works
+  info: 'A new branch in the project (a running site shows the change), or a git worktree outside the workspace folders (the project stays as it is).'
+  options:
+    branch: "A branch in the project (default)"
+    worktree: "A worktree outside the workspace folders"
+sandbox:
+  label: Sandbox for the author session
+  info: 'Required: Claude Code''s sandboxed Bash (no network, credentials denied), and no session without it. On Ubuntu 24.04 bubblewrap needs its AppArmor profile (see the tracker''s README). Off: your choice, said in the form.'
+  options:
+    required: "Required (default)"
+    "off": "Off — the session is not sandboxed"
+network_domains:
+  label: Domains the sandbox allows
+  info: 'The package registries the project needs (registry.npmjs.org, repo.packagist.org…). None by default. Edit it in the Raw YAML tab.'
+allow_web:
+  label: Web tools in the author session
+  info: 'WebFetch and WebSearch. Off by default: a link in a conversation is not opened.'
+  options:
+    "false": "Off (default)"
+    "true": "On"
+comments_from:
+  label: Thread entries the AI reads
+  info: 'Members: only the users'' replies and notes (default). All: the customers'' messages too. None.'
+  options:
+    members: "The users' replies and notes (default)"
+    all: "All entries"
+    none: "No entries"
+outsider_items:
+  label: Conversations from outside
+  info: 'A customer''s conversation: a customer may be anyone who writes in. Analyze: analyze only, unless you tick a confirmation that names them. Refuse: analyze only.'
+  options:
+    analyze: "Analyze only, unless confirmed by name (default)"
+    refuse: "Analyze only"
