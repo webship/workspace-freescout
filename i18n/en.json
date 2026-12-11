@@ -1,0 +1,14 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  ", set by the site's tool --connect)",
+  ".ddev.site, or with `--runtime docker`, `podman` or `kubernetes` at the address the runtime gives it.",
+  "` points the dashboard's FreeScout at the site as that user (its password in the plugin's settings, never shown).",
+  "` sets up webship-js with the FreeScout step pack; `--run` runs the suite.",
+  "`bash cmd-freescout-project.sh",
+  "`bash cmd-tools-freescout-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "and `--connect",
+  "FreeScout",
+  "FREESCOUT",
+  "on DDEV at https://"
+]
