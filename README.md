@@ -1,5 +1,9 @@
 # @webship.co/workspace-freescout
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-freescout) · [GitHub](https://github.com/webship/workspace-freescout) · [Issues](https://github.com/webship/workspace-freescout/issues) · [Releases](https://github.com/webship/workspace-freescout/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/freescout) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 FreeScout, the open-source help desk and shared mailbox, for the [Webship Workspace](https://github.com/webship/workspace),
 a container-based workspace (DDEV by default). The plugin brings:
 
@@ -29,6 +33,8 @@ bash core/scripts/plugins.sh --activate freescout --with-needs
 bash core/scripts/plugins.sh --install freescout --with-needs
 bash core/scripts/plugins.sh --configure freescout
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require freescout --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 ## What it needs
 
@@ -225,6 +231,18 @@ The suite leaves the site as it found it.
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of FreeScout (the build makes them with its own tools).
+
+| User | Role in FreeScout | What they can do |
+| --- | --- | --- |
+| `owner` | Administrator | Every mailbox, settings |
+| `developer` | User (mailbox Support) | Works Support conversations |
+| `sales` | User (mailbox Sales) | Works Sales conversations |
+
+Roles as FreeScout documents them: https://github.com/freescout-help-desk/freescout/wiki/FAQ
 
 ## License
 
